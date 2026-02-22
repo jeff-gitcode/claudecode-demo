@@ -1,0 +1,9 @@
+curl http://localhost:11434/api/generate \
+  -d '{
+    "model": "qwen3-coder",
+    "prompt": "Hello"
+  }'
+
+
+### Tags
+GET http://localhost:11434/api/tags
