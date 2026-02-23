@@ -20,6 +20,7 @@ This setup allows Claude Code to connect to locally hosted LLMs via Ollama inste
 
 ---
 
+
 # 🚀 Step-by-Step Setup
 
 ---
@@ -117,3 +118,14 @@ Full privacy
 Offline capability
 
 Enjoy your free forever AI setup 🚀
+
+---
+
+## 📘 Docker Model Runner (Alternative)
+
+Prefer Docker Model Runner instead of Ollama?
+
+See: [Run Claude Code for FREE with Docker Model Runner](./doc/claudecode-docker-runner-model.md)
+
+---
+

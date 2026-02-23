@@ -1,9 +1,45 @@
-curl http://localhost:11434/api/generate \
-  -d '{
-    "model": "qwen3-coder",
-    "prompt": "Hello"
-  }'
-
-
-### Tags
+### Ollama - tags
 GET http://localhost:11434/api/tags
+
+### Ollama - generate
+POST http://localhost:11434/api/generate
+Content-Type: application/json
+
+{
+  "model": "qwen3-coder-next:latest",
+  "prompt": "Hello"
+}
+
+### Docker Model Runner - models (OpenAI compatible)
+GET http://localhost:12434/v1/models
+
+### Docker Model Runner - chat completions (small model that should work on 6GB VRAM)
+POST http://localhost:12434/v1/chat/completions
+Content-Type: application/json
+
+{
+  "model": "docker.io/ai/smollm2:360M-Q4_K_M",
+  "messages": [
+    { "role": "user", "content": "Hello" }
+  ],
+  "max_tokens": 64,
+  "stream": false
+}
+
+### Docker Model Runner - chat completions (qwen3-coder-next is likely too big -> may OOM on 6GB VRAM)
+POST http://localhost:12434/v1/chat/completions
+Content-Type: application/json
+
+{
+  "model": "docker.io/ai/qwen3-coder-next:latest",
+  "messages": [
+    { "role": "user", "content": "Hello" }
+  ],
+  "max_tokens": 64,
+  "stream": false
+}
+
+###
+curl.exe http://localhost:12434/v1/chat/completions ^
+  -H "Content-Type: application/json" ^
+  -d "{ ""model"": ""docker.io/ai/smollm2:360M-Q4_K_M"", ""messages"": [ { ""role"": ""user"", ""content"": ""Hello"" } ], ""max_tokens"": 64, ""stream"": false }"
